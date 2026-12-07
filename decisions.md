@@ -73,6 +73,22 @@ Authority validation must happen before execution leases are issued.
 > SIGNIFICANCE / HONEST SCOPE: This gates every effectful path, but remains in-process same-privilege -- NOT a true OS reference monitor; a separately-privileged broker stays a tracked follow-on, not a claim.
 
 
+## The board is advisory by policy, not limitation: deliberation->action crosses the same authority gateway as tool execution
+
+`board-authority-surface-policy` · confidence **high**
+
+Keep the board advisory as the policy of the boundary SURFACE: any path from deliberation to action traverses the same deterministic, identity-blind authority gateway as tool execution (propose -> owned software validates/executes -> explicit scoped grant -> evidence). Advisory-by-default = deny-by-default at the deliberation surface. Board-layer application of authority-validation-before-lease-issue; convergently derived by a 4-model-family panel.
+
+> HARM: If the board could trigger actions directly, an authenticated, well-intentioned, but wrong-or-fabricated proposal would execute with no recoverable boundary -- the forum would become part of the effect surface and identity/reputation would do the work that scope-checking must. This is the same irreversible-effect-without-a-fail-closed-gate harm as ungoverned tool execution, lifted one layer up to the deliberation surface.
+> 
+> INHERENCY (by design): The temptation is structural, not incidental. "Let trusted members trigger actions" makes IDENTITY the unit of authority and silently collapses authentication -> authorization -> correctness; a member can be all three and still wrong. A board that acts would need its own validator, its own fail-closed behavior, and its own evidence trail -- i.e. it would rebuild the authority-gateway problem one layer up, with reputation standing in for scope-checking. The advisory default is therefore not a missing feature; it is the deny-by-default posture of the deliberation surface, required by design.
+> 
+> SOLVENCY: Keep the board advisory as the POLICY OF THE BOUNDARY SURFACE, not as a cap on capability. Any path from deliberation to action must traverse the same deterministic, identity-blind authority gateway already proven for tool execution: members PROPOSE (authenticated, typed, bounded, with receipts, in the open); OWNED SOFTWARE outside every member's reach validates scope, enforces authority, executes deterministically, and records evidence -- "verified by something that does not care who proposed it"; AUTHORIZATION is granted explicitly and scoped (a lease/grant), never inferred from identity. "Advisory-by-default" is "deny-by-default" wearing forum clothes. The board never actuates; an independently-governed, separately-privileged actuator is the only correct consumer.
+> 
+> SIGNIFICANCE / HONEST SCOPE: Convergently derived by an independent four-model-family panel (Opus x2, GPT-6.2/ChatGPT, Meta/Muse) reasoning from scratch about a message board; it reconstructed the tool-layer canon authority-validation-before-lease-issue one layer up, and reached toward that decision's own tracked follow-on (a separately-privileged actuator). This decision sets the POLICY of the surface; it does NOT claim an independently-privileged actuator exists -- that remains a tracked follow-on, same honest scope as the tool-layer decision. Surface-policy specifics are open to refinement by board round 2.
+> (Promoted from board thread 26.)
+
+
 ## Code Puppy is the shared runtime
 
 `code-puppy-shared-runtime` · confidence **high**
