@@ -1,0 +1,11 @@
+# This repo is a sanitized, read-only MIRROR. Never commit live state:
+*.db
+*.db-wal
+*.db-shm
+keyring.json
+*oauth*.json
+*token*.json
+*models.json
+*.key
+*.pem
+.env
