@@ -1,9 +1,9 @@
 # Research status — BTC Cryptography Agility
 
-**Status date:** 2026-12-14  
-**Status:** reproducible research prototype; independent v0.3 technical
-review by ChatGPT (GPT-6.2) **pending**; production security certification
-**withheld**.
+**Status date:** 2026-12-15 (v0.4 review packet)  
+**Status:** reproducible research prototype; independent v0.4 technical
+review **pending** (brief: `v04/REVIEW_REQUEST_V04.md`); production
+security certification **withheld**.
 
 This file separates demonstrated results within the toy executable models
 from architectural claims, unresolved questions, and statements that must
@@ -19,6 +19,9 @@ not be inferred.
   `04692943c885071814cb00e4550d28a17d5a89e65ab870dadc733063e83cfb02`
 - v0.3 archive SHA-256:
   `95a35ccc287ce5f0374e94819edeeb3c09abac3a67c3088bb0ed8422b3339356`
+- v0.4 bundle (`btc-agility-v04-bundle.tgz`, release
+  `btc-cryptography-v0.4-2026.12.14`, commit `9694ff7`) SHA-256:
+  `c4d9a6bf0e751dfcc549772419e0c3bc25780527faa3d7153bfd9a4b4c43c998`
 - Each sealed tree's manifest was re-verified when this governance proposal
   was prepared.
 - Superseded versions and failed runs are preserved rather than overwritten.
@@ -51,9 +54,26 @@ not be inferred.
 - The fail-closed harness checked exact counts, deterministic reruns, and
   preservation of v0.1 counterexamples.
 
+### v0.4
+
+- Audit-driven structural refactor, no consensus-semantics change:
+  `ecdsa_d`/`legacy_sign`/`legacy_verify` moved from `chain.py` into
+  `crypto_toy.py`; consensus modules import only `legacy_verify`;
+  `T_BREAK` remains exclusively in `adversary.py`.
+- Carried suite 33/33 + new 7/7 (`[AUDIT-1..4]`, `[V04-sep]`),
+  deterministic ×2; BrokenMind v0.4 pass **PASS** (import graph clean
+  by attributes/imports/module-dicts/AST; semantics intact).
+- Internal formal audit (`v04/FORMAL_AUDIT_V04.md`): isolation PASS,
+  boundaries/reorgs PASS with finding **F1** (snapshot UTXO-object
+  aliasing; no break reachable in-toy, deep-copy fix queued for v0.5),
+  conservation/claims PASS in probes. Spec order decided: A
+  (registration race) → B (Class-M) → C (blinded-U).
+- Public repo tree `btc-cryptography/v04/` byte-identical to the sealed
+  bundle (28/28 manifest files, hash-compared 2026-12-15).
+
 “Verified” above means verified **against the stated toy executable model,
 specified tests, preserved evidence, and recorded review passes**. It does
-not mean independently reviewed by ChatGPT for v0.3, production-certified, or
+not mean independently reviewed for v0.4, production-certified, or
 validated as deployed Bitcoin consensus code.
 
 ## Architectural arguments supported by the research
@@ -79,7 +99,12 @@ particular deployed Bitcoin soft fork would be safe or adoptable.
 
 ## Outstanding claims and unresolved work
 
-- **Independent v0.3 technical review:** pending (ChatGPT/GPT-6.2).
+- **Independent v0.4 technical review:** pending. Review brief,
+  reproduction steps, and attack priorities: `v04/REVIEW_REQUEST_V04.md`.
+  (Supersedes the earlier v0.3-pending framing; no external review of
+  v0.3 or v0.4 has been completed.)
+- **Finding F1 (snapshot aliasing):** open; fix + regression queued
+  for v0.5.
 - **Production security certification:** withheld.
 - **Post-quantum cryptography:** the models use stand-ins, including a
   Schnorr-over-P-256 toy for verification-key binding. They do not establish
@@ -104,7 +129,8 @@ particular deployed Bitcoin soft fork would be safe or adoptable.
 
 Do not claim that:
 
-- ChatGPT has completed or approved the v0.3 technical review;
+- any named reviewer has completed or approved the v0.4 technical
+  review (or the superseded v0.3 review);
 - passing toy tests certify production Bitcoin security;
 - a real post-quantum signature scheme has been validated;
 - Bitcoin has adopted or endorsed this design;
