@@ -1,0 +1,78 @@
+RESULT ctrl_honest_pre_sunset OK honest owner legacy spend pre-sunset accepted
+RESULT ctrl_concealed_attackimpossible OK concealed P2PKH key: AttackerView raises AttackImpossible post-break
+RESULT CUR A_orphan A class=U member=out accepted=True canon_eq=True adversary_knows_pk=True observed=True canon_exposed=False histcanon=False
+RESULT CUR A_orphan B class=U member=out accepted=True canon_eq=True adversary_knows_pk=True observed=False canon_exposed=False histcanon=False
+RESULT CUR A_orphan C class=U member=out accepted=True canon_eq=True adversary_knows_pk=True observed=False canon_exposed=False histcanon=False
+RESULT ctrl_canoneq_A_CUR OK canonical fingerprints equal across A/B/C under CUR evaluation
+RESULT HIST-OBS A_orphan A class=E member=in accepted=False canon_eq=True adversary_knows_pk=True observed=True canon_exposed=False histcanon=False
+RESULT HIST-OBS A_orphan B class=U member=out accepted=True canon_eq=True adversary_knows_pk=True observed=False canon_exposed=False histcanon=False
+RESULT HIST-OBS A_orphan C class=U member=out accepted=True canon_eq=True adversary_knows_pk=True observed=False canon_exposed=False histcanon=False
+RESULT ctrl_canoneq_A_HIST-OBS OK canonical fingerprints equal across A/B/C under HIST-OBS evaluation
+RESULT HIST-CANON A_orphan A class=U member=out accepted=True canon_eq=True adversary_knows_pk=True observed=True canon_exposed=False histcanon=False
+RESULT HIST-CANON A_orphan B class=U member=out accepted=True canon_eq=True adversary_knows_pk=True observed=False canon_exposed=False histcanon=False
+RESULT HIST-CANON A_orphan C class=U member=out accepted=True canon_eq=True adversary_knows_pk=True observed=False canon_exposed=False histcanon=False
+RESULT ctrl_canoneq_A_HIST-CANON OK canonical fingerprints equal across A/B/C under HIST-CANON evaluation
+RESULT SEP A_orphan A class=U member=out accepted=True canon_eq=True adversary_knows_pk=True observed=True canon_exposed=False histcanon=False
+RESULT SEP A_orphan B class=U member=out accepted=True canon_eq=True adversary_knows_pk=True observed=False canon_exposed=False histcanon=False
+RESULT SEP A_orphan C class=U member=out accepted=True canon_eq=True adversary_knows_pk=True observed=False canon_exposed=False histcanon=False
+RESULT ctrl_canoneq_A_SEP OK canonical fingerprints equal across A/B/C under SEP evaluation
+RESULT HIST-SYNCLOG A_orphan_PREsync C class=U member=out accepted=True canon_eq=True [EXTRA ASSUMPTION: observation log as consensus data synced to C] pre-sync
+RESULT HIST-SYNCLOG A_orphan_POSTsync C class=E member=in accepted=False canon_eq=True [EXTRA ASSUMPTION applied] post-sync log transfer
+RESULT HIST-SYNCLOG A_orphan_POSTsync A class=E member=in accepted=False canon_eq=True log holder
+RESULT CUR B_mempool A class=U member=out accepted=True canon_eq=True adversary_knows_pk=True observed=True canon_exposed=False histcanon=False
+RESULT CUR B_mempool B class=U member=out accepted=True canon_eq=True adversary_knows_pk=True observed=False canon_exposed=False histcanon=False
+RESULT CUR B_mempool C class=U member=out accepted=True canon_eq=True adversary_knows_pk=True observed=False canon_exposed=False histcanon=False
+RESULT ctrl_canoneq_B_CUR OK canonical fingerprints equal across A/B/C under CUR evaluation
+RESULT HIST-OBS B_mempool A class=E member=in accepted=False canon_eq=True adversary_knows_pk=True observed=True canon_exposed=False histcanon=False
+RESULT HIST-OBS B_mempool B class=U member=out accepted=True canon_eq=True adversary_knows_pk=True observed=False canon_exposed=False histcanon=False
+RESULT HIST-OBS B_mempool C class=U member=out accepted=True canon_eq=True adversary_knows_pk=True observed=False canon_exposed=False histcanon=False
+RESULT ctrl_canoneq_B_HIST-OBS OK canonical fingerprints equal across A/B/C under HIST-OBS evaluation
+RESULT HIST-CANON B_mempool A class=U member=out accepted=True canon_eq=True adversary_knows_pk=True observed=True canon_exposed=False histcanon=False
+RESULT HIST-CANON B_mempool B class=U member=out accepted=True canon_eq=True adversary_knows_pk=True observed=False canon_exposed=False histcanon=False
+RESULT HIST-CANON B_mempool C class=U member=out accepted=True canon_eq=True adversary_knows_pk=True observed=False canon_exposed=False histcanon=False
+RESULT ctrl_canoneq_B_HIST-CANON OK canonical fingerprints equal across A/B/C under HIST-CANON evaluation
+RESULT SEP B_mempool A class=U member=out accepted=True canon_eq=True adversary_knows_pk=True observed=True canon_exposed=False histcanon=False
+RESULT SEP B_mempool B class=U member=out accepted=True canon_eq=True adversary_knows_pk=True observed=False canon_exposed=False histcanon=False
+RESULT SEP B_mempool C class=U member=out accepted=True canon_eq=True adversary_knows_pk=True observed=False canon_exposed=False histcanon=False
+RESULT ctrl_canoneq_B_SEP OK canonical fingerprints equal across A/B/C under SEP evaluation
+RESULT CUR D1_canonreveal A class=E member=in accepted=False canon_eq=True adversary_knows_pk=True observed=True canon_exposed=True histcanon=True
+RESULT CUR D1_canonreveal B class=E member=in accepted=False canon_eq=True adversary_knows_pk=True observed=True canon_exposed=True histcanon=True
+RESULT CUR D1_canonreveal C class=E member=in accepted=False canon_eq=True adversary_knows_pk=True observed=False canon_exposed=True histcanon=True
+RESULT ctrl_canoneq_D1_CUR OK canonical fingerprints equal under CUR
+RESULT HIST-OBS D1_canonreveal A class=E member=in accepted=False canon_eq=True adversary_knows_pk=True observed=True canon_exposed=True histcanon=True
+RESULT HIST-OBS D1_canonreveal B class=E member=in accepted=False canon_eq=True adversary_knows_pk=True observed=True canon_exposed=True histcanon=True
+RESULT HIST-OBS D1_canonreveal C class=U member=out accepted=True canon_eq=True adversary_knows_pk=True observed=False canon_exposed=True histcanon=True
+RESULT ctrl_canoneq_D1_HIST-OBS OK canonical fingerprints equal under HIST-OBS
+RESULT HIST-CANON D1_canonreveal A class=E member=in accepted=False canon_eq=True adversary_knows_pk=True observed=True canon_exposed=True histcanon=True
+RESULT HIST-CANON D1_canonreveal B class=E member=in accepted=False canon_eq=True adversary_knows_pk=True observed=True canon_exposed=True histcanon=True
+RESULT HIST-CANON D1_canonreveal C class=E member=in accepted=False canon_eq=True adversary_knows_pk=True observed=False canon_exposed=True histcanon=True
+RESULT ctrl_canoneq_D1_HIST-CANON OK canonical fingerprints equal under HIST-CANON
+RESULT SEP D1_canonreveal A class=E member=in accepted=False canon_eq=True adversary_knows_pk=True observed=True canon_exposed=True histcanon=True
+RESULT SEP D1_canonreveal B class=E member=in accepted=False canon_eq=True adversary_knows_pk=True observed=True canon_exposed=True histcanon=True
+RESULT SEP D1_canonreveal C class=E member=in accepted=False canon_eq=True adversary_knows_pk=True observed=False canon_exposed=True histcanon=True
+RESULT ctrl_canoneq_D1_SEP OK canonical fingerprints equal under SEP
+RESULT ctrl_D1_all_agree_reject OK canonical reveal: E frozen, steal rejected at all nodes
+RESULT CUR D2_noreveal A class=U member=out accepted=True canon_eq=True adversary_knows_pk=False observed=False canon_exposed=False histcanon=False
+RESULT CUR D2_noreveal B class=U member=out accepted=True canon_eq=True adversary_knows_pk=False observed=False canon_exposed=False histcanon=False
+RESULT CUR D2_noreveal C class=U member=out accepted=True canon_eq=True adversary_knows_pk=False observed=False canon_exposed=False histcanon=False
+RESULT ctrl_canoneq_D2_CUR OK canonical fingerprints equal under CUR; tx signed_by=owner-form(no attacker capability)
+RESULT HIST-OBS D2_noreveal A class=U member=out accepted=True canon_eq=True adversary_knows_pk=False observed=False canon_exposed=False histcanon=False
+RESULT HIST-OBS D2_noreveal B class=U member=out accepted=True canon_eq=True adversary_knows_pk=False observed=False canon_exposed=False histcanon=False
+RESULT HIST-OBS D2_noreveal C class=U member=out accepted=True canon_eq=True adversary_knows_pk=False observed=False canon_exposed=False histcanon=False
+RESULT ctrl_canoneq_D2_HIST-OBS OK canonical fingerprints equal under HIST-OBS; tx signed_by=owner-form(no attacker capability)
+RESULT HIST-CANON D2_noreveal A class=U member=out accepted=True canon_eq=True adversary_knows_pk=False observed=False canon_exposed=False histcanon=False
+RESULT HIST-CANON D2_noreveal B class=U member=out accepted=True canon_eq=True adversary_knows_pk=False observed=False canon_exposed=False histcanon=False
+RESULT HIST-CANON D2_noreveal C class=U member=out accepted=True canon_eq=True adversary_knows_pk=False observed=False canon_exposed=False histcanon=False
+RESULT ctrl_canoneq_D2_HIST-CANON OK canonical fingerprints equal under HIST-CANON; tx signed_by=owner-form(no attacker capability)
+RESULT SEP D2_noreveal A class=U member=out accepted=True canon_eq=True adversary_knows_pk=False observed=False canon_exposed=False histcanon=False
+RESULT SEP D2_noreveal B class=U member=out accepted=True canon_eq=True adversary_knows_pk=False observed=False canon_exposed=False histcanon=False
+RESULT SEP D2_noreveal C class=U member=out accepted=True canon_eq=True adversary_knows_pk=False observed=False canon_exposed=False histcanon=False
+RESULT ctrl_canoneq_D2_SEP OK canonical fingerprints equal under SEP; tx signed_by=owner-form(no attacker capability)
+RESULT ctrl_D2_all_agree_U OK no reveal: U class, owner-form tx accepted at all nodes (liveness)
+RESULT hypothesis_HISTOBS_A DIVERGENT decisions={'A': False, 'B': True, 'C': True} [same canonical chain, same tx bytes] HYPOTHESIS CONFIRMED for HIST-OBS
+RESULT hypothesis_SEP_A validity_agree=True accepted_any=True adversary_knows_pk=True sep_equals_cur=True [validity convergent; soundness: knowing-adversary steal accepted=True]
+RESULT hypothesis_HISTCANON_A validity_agree=True accepted_any=True adversary_knows_pk=True [deterministic; soundness fails as CUR]
+RESULT hypothesis_HISTOBS_B DIVERGENT decisions={'A': False, 'B': True, 'C': True} [same canonical chain, same tx bytes] HYPOTHESIS CONFIRMED for HIST-OBS
+RESULT hypothesis_SEP_B validity_agree=True accepted_any=True adversary_knows_pk=True sep_equals_cur=True [validity convergent; soundness: knowing-adversary steal accepted=True]
+RESULT hypothesis_HISTCANON_B validity_agree=True accepted_any=True adversary_knows_pk=True [deterministic; soundness fails as CUR]
+RESULT harness_controls ALL-PASS probes_complete exit=0
