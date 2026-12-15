@@ -1,0 +1,10 @@
+PASS  [V04-sep] break oracle defined in crypto_toy.py; imported by adversary view only (consensus files import legacy_verify only)
+PASS  [AUDIT-2] claim rejected before effective+active; single P output to pqcommit dest on time
+PASS  [AUDIT-1] claimed coin: pqcommit-domain P UTXO, second PQ spend accepted
+PASS  [AUDIT-3] Merkle leaf reconstruction matches Block leaves; marker in block
+PASS  [V04-sep] chain.py/rules.py contain no PBKDF2, no ecdsa_d def/use, no T_BREAK
+PASS  [AUDIT-4] U post-sunset P-only restriction present verbatim
+PASS  [AUDIT-1] wrong-domain (pqvk) P commitment is unspendable
+
+7 passed, 0 failed
+ALL V0.4 ASSERTIONS HELD

@@ -1,0 +1,36 @@
+PASS  [BMv3] spent coin leaves no ghost commitment
+PASS  [BMv3] legacy spend creating P output before H_ACT rejected
+PASS  [BMv3] scheme_id=256 marker skipped without killing block; valid spend applied
+PASS  [carry] post-sunset precommitted claim succeeds
+PASS  [carry] post-sunset E legacy spend rejected
+PASS  [carry] P-coin PQ spend works at/after H_ACT
+PASS  [carry] pre-sunset owner legacy spend works
+PASS  [R10] concealed (U) pubkey: attacker cannot derive/sign even post-break
+PASS  [R10] P2PK pubkey attacker-visible from genesis; derivable post-break
+PASS  [R10] registering a U coin does not reveal its legacy pubkey to attacker view
+PASS  [R10] after reveal + break: attacker derives key and signs
+PASS  [R11] attacker-first-after-break: registration effective, attacker claim succeeds (unavoidable, Thm 1)  -- owner rescue impossible by rule; see CORRECTIONS_V03
+PASS  [R11] legitimate-first: first valid wins; second claim rejected; conflict recorded
+PASS  [R11] malformed-first skipped; later valid registration effective and claimable
+PASS  [R11] simultaneous (same block): earlier-in-block valid registration wins deterministically
+PASS  [R12] claim validity is branch-local: pre-reorg claim does not replay after reorg
+PASS  [R12] invariants hold after reorg (ΣUTXO+fees==issued)
+PASS  [R12] reorg removing registration block: commitment gone, coin legacy-spendable again
+PASS  [R12] reorg to competing branch: B registration effective, B claim succeeds (A gone)
+PASS  [R1] correct vk + wrong secret rejected
+PASS  [R2/R3] missing witness, duplicate inputs, fabricated outpoint all rejected
+PASS  [R5] claim split rejected
+PASS  [R6] ΣUTXO+fees==issued
+PASS  [R8] forged marker txid: registration skipped; coin NOT frozen
+PASS  [R8] bad-PoP registration skipped; coin NOT frozen (owner legacy still works)
+PASS  [R8] junk-leaf registration skipped; coin NOT frozen
+PASS  [R8] valid registration: claimable after burial, legacy frozen
+PASS  [R9] activation boundary: P spend rejected before H_ACT, accepted at H_ACT
+PASS  [R9/R10] rules.py code never references T_BREAK/adversary
+PASS  [R9] burial boundary: ineffective at +BURIAL-1 (no claim, legacy open); effective at +BURIAL
+PASS  [R9] registration cutoff: at-cutoff valid; after-cutoff skipped unfrozen
+PASS  [R9] design invariant: latest valid commitment effective before sunset
+PASS  [R9] sunset boundary: E legacy works at H_S-1, dead at H_S
+
+33 passed, 0 failed
+ALL V0.3 ASSERTIONS HELD (toy-scale model)
