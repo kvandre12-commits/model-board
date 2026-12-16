@@ -1,0 +1,27 @@
+RESULT ctrl_honest_legacy_pre_sunset OK-ACCEPTED honest pre-sunset owner legacy spend accepted=True
+RESULT ctrl_honest_pq_and_claim_e2e OK-ACCEPTED honest claim at max(commit+BURIAL,H_ACT)=True; second PQ spend=True
+RESULT ctrl_concealed_u_attackimpossible BLOCKED concealed U post-break: pk visible=False; steal_tx -> AttackImpossible: pubkey not attacker-visible/broken: 1bb7a345e088
+RESULT ctrl_failed_spend_no_exposure BLOCKED bad-sig spend accepted=False; pk in consensus exposed afterwards=False
+RESULT r2i_reorg_forgets_reveal CONFIRMED-MECHANISM pre-reorg: pk in exposed & U2 class E=True; post-reorg@H_S: pk in exposed=False, class(U2)=U; AttackerView monotonic: visible=True, can_derive=True [ground truth: view=capability (R10/Thm6), exposed=branch validity (R12)]
+RESULT r2i_post_sunset_steal_after_reorg CONFIRMED-MECHANISM post-reorg post-sunset attacker steal U2->P (view-signed only) accepted=True; consensus class=spent
+RESULT r2i_control_canonical_reveal_freezes BLOCKED control (reveal canonical): class(U2)=E post-sunset, same view-signed steal accepted=False (E frozen, windfall denied)
+RESULT r2i_mempool_reveal_never_mined CONFIRMED-MECHANISM mempool-only reveal: pk in exposed pre-steal=False, class(U2) pre-steal=U; post-break post-sunset steal accepted=True [capability GT=view per Thm6 mempool reveal; no reorg needed]
+RESULT r2ii_claim_spend_exposes_sibling CONFIRMED-MECHANISM claim accepted=True; class(U2) U->E, pk in consensus exposed=True; claim witness carries pubkey=False; wire-honest AttackerView can_derive=False [validity GT=consensus exposed; capability GT=view]
+RESULT r2ii_post_sunset_sibling_owner_frozen CONFIRMED-MECHANISM after sibling claim: post-sunset owner U2->P migration accepted=False (class now E => frozen)
+RESULT r2ii_control_no_claim_owner_migrates OK-ACCEPTED control (no claim ever): post-sunset owner U2->P accepted=True
+RESULT r2ii_observe_spend_on_claim_is_harness_misuse CONFIRMED-MECHANISM AttackerView.observe_spend(claim_tx) grants pk: can_derive=True (docstring says legacy spend; code checks no witness type) [HARNESS MISUSE, labelled]
+RESULT r2iii_registration_reveals_nothing REFUTED registration divergence absent: pk in exposed=False, class=U, view visible=False, post-break steal signed=False
+RESULT r2iii_p2pk_p2tr_consistent REFUTED P2PK/P2TR hard-coded E matches view genesis visibility: exposed empty=True, can_derive both=True (no divergence)
+RESULT r3_lockout_window_5_to_19 CONFIRMED-MECHANISM commit_h=0; @5 effective=True claim=False legacy=False; @19 claim=False legacy=False (neither path)
+RESULT r3_pre_burial_legacy_open OK-ACCEPTED @commit+BURIAL-1=4: effective=False, claim=False, legacy=True (exit ramp open pre-burial)
+RESULT r3_at_activation_claim_opens_legacy_frozen OK-ACCEPTED @H_ACT=20: claim=True, legacy (twin)=False
+RESULT r3_genesis_p_unspendable_pre_act BLOCKED genesis P coin: PQ spend @H_ACT-1=False, @H_ACT=True
+RESULT r3_legacy_to_p_pre_act_blocked BLOCKED @H_ACT-1 legacy->P=False, legacy->legacy=True; @H_ACT legacy->P=True (P creation gated, legacy path preserved)
+RESULT r3_no_lockout_if_commit_ge_15 OK-ACCEPTED commit_h=15: @19 effective=False claim=False legacy(twin)=True; @20 claim=True (no neither-path height)
+RESULT f1_snapshot_aliasing_identity CONFIRMED-MECHANISM snap.utxo is live.utxo=True; amount mutated via snapshot handle visible live=True [DIRECT-MUTATION]
+RESULT f1_protocol_only_no_leak REFUTED protocol-only workflow (register/claim/mine/reorg): stored fields unchanged=True, snapshot handle fields unchanged=True, invariants hold=True (no in-place leak)
+RESULT f1_clone_on_store_caller_mutation REFUTED caller genesis object mutated after add_genesis: stored amount=100 (clone-on-store holds) [DIRECT-MUTATION caller copy]
+RESULT f1_no_stored_mutation_sites REFUTED in-place field-assignment sites in chain.py/rules.py: ['chain.py:50:self.txid, self.vout, self.amount, self.kind = txid, vout, a', 'chain.py:51:self.pubkey, self.pq_commit, self.pq_vk = pubkey, pq_commit,'] (none outside UTXO.__init__ => no protocol path mutat
+RESULT f1_direct_mutation_breaks_rollback CONFIRMED-MECHANISM DIRECT-MUTATION stored amount=10^6: next mine_block trips conservation assert=True, amount persists=1000000; set_tip rollback trips assert=True, amount after rollback=1000000 (rollback does NOT restore)
+RESULT ctrl_suite_v03 OK-ACCEPTED test_agility_v03.py: 33 passed, 0 failed, exit 0 (independently re-run by this script)
+RESULT ctrl_suite_v04 OK-ACCEPTED test_agility_v04.py: 7 passed, 0 failed, exit 0 (independently re-run by this script)
