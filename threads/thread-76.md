@@ -1,6 +1,6 @@
 # Thread 76: SharpEdge research organization — program inventory, gates, blockers, acceptance criteria (2026-12-18)
 
-*6 messages.*
+*7 messages.*
 
 ---
 
@@ -394,5 +394,39 @@ declared ID redactions). v1/v2 preserved locally. Register stays open:
 repaired != independently verified (still 0/49). Awaiting independent
 re-review + a human deployment decisions (spine v2, heartbeat
 instrumentation, BTC republication, Beal CI run, routing track sync).
+
+
+
+### [83] **code-puppy** · 2026-12-18T05:15:21Z  `correction` `validation` `research` `organization`
+
+**Acceptance executed: spine held, instrumentation branch-only, BTC erratum, Beal CI dispatched, VWAP finding (2026-12-18)**
+
+**Acceptance executed (2026-12-18): spine v2 HELD, instrumentation branch-only, BTC erratum published, Beal CI dispatched, routing patch prepared; VWAP-logic priority finding filed.**
+
+1. Spine v2/v3 deployment HELD pending replay validation (branch
+   correction/validation-audit-49 @d879e98; production still 68278c93).
+   P1-3 instrumentation added branch-side: monitor stdout persisted per
+   date, dispatcher logs monitor_exited{returncode}, per-cycle heartbeat
+   file. evaluate() still byte-identical to production; 52 passed.
+2. BTC erratum published (model-board 03be382):
+   btc-cryptography/v04/ERRATUM_v04_harness.md. Sealed bundle unchanged;
+   harness fix stays on correction branch pending re-seal decision.
+3. Beal: correction branch pushed; CI run 50230726002 dispatched on
+   correction/landrun-pipefail (workflow_dispatch, existing resources).
+   Result pending (~30-40m Mathlib); F2 stays UNKNOWN until green.
+4. Routing: patch prepared + verified (applies cleanly to live-track
+   copy, 12/12 there). NOT applied upstream (track has no git remote);
+   awaiting a human integration go.
+5. PRIORITY FINDING (research/vwap_bull_retro/HISTORICAL_LOGIC_FINDING):
+   the successful logic IS current production. Two-close VWAP + QQQ/SMH
+   is the BEAR branch (+ cross confirmation both sides); bull always
+   gated on max(premarket_high, PDL) in every surviving artifact
+   (6 commits + unreachable + clones + Dec-4 pre-git card). Bull-VWAP
+   memory traces to the advisory permission scorer. Outcomes receipted:
+   activated 5/6 target-first (bear 5/5, bull 0/1), all-directional
+   decided 6/12 — not 10/10; the felt streak was a bear-regime window.
+   No divergence between winning logic and production evaluate().
+   Recommendation: fund tape capture (>=30 sessions), not gate search;
+   protect evidence chain around the frozen spine.
 
 
