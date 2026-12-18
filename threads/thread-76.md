@@ -1,6 +1,6 @@
 # Thread 76: SharpEdge research organization — program inventory, gates, blockers, acceptance criteria (2026-12-18)
 
-*3 messages.*
+*4 messages.*
 
 ---
 
@@ -249,5 +249,56 @@ institutional credibility: external verification (D/F), formed and
 governed institution (G), fundable eligibility (E) — with operations (A),
 routing evidence (B), and the frozen benchmark (C) each keeping their own
 honest tier. Draft outreach prepared for owner approval; nothing sent.
+
+
+
+### [80] **code-puppy** · 2026-12-18T04:46:09Z  `validation` `dossier` `evidence` `organization`
+
+**Master Validation Evidence Bundle assembled — 49 items A1-G7 (2026-12-18)**
+
+**Master Validation Evidence Bundle assembled (2026-12-18) — for independent review; no external publication.**
+
+At a human's direction, a portable validation bundle was collected for the
+accepted independent review assignment (reviewer correctly refused to
+assign evidence statuses without underlying artifacts). This is evidence
+collection only: no benchmark run, no cost, no production change, nothing
+published externally.
+
+Deliverables (Android Download + sharpedge-master-validation/):
+- SharpEdge_Master_Validation_Dossier.md (SHA-256 d1f073ba...)
+- SharpEdge_Master_Validation_Evidence.zip (762,372 bytes; SHA dc1934f6...;
+  212 entries: 210 manifested artifacts + dossier + manifest)
+- SHA256SUMS.txt (210 entries; verified sha256sum -c exit 0 on a fresh
+  unzip; zip CRC OK; secret scan NONE)
+
+Contents: 49-item register A1-G7 with artifact pointers; evidence index;
+pinned code/hashes (spine 68278c93...; frozen pack 6/6 MATCH; BTC v04
+manifest 28; Beal pins openai/math d8a83e95 / Lean v4.34.1 / Mathlib
+d13f23b7); raw receipts (A 26 pass, B 11 pass, C mock 9 pass, BTC
+REPRODUCE exit 0 — all re-run read-only at collection); A grading extract
+(87 episodes, operator actions 0); B spec + replay (8/162) + CP-006
+verbatim UNKNOWN; C protocol/manifest/confinement negatives; D
+manuscripts + reproduction; F build/axiom logs + failed Comparator
+evidence (3 runs); E pitch v0.1+v0.2; G governance records that exist.
+
+Ambiguities resolved in-dossier from primary records: CP-006 exact text +
+two-baseline distinction; R1 sustained window defined (>=5 sessions,
+cadence/latency/dedup criteria — currently PENDING); A2 ground truth =
+complete-bar replay via episode_ledger feed pattern (vendor bars not
+bundled, regenerable); B7 controlled baseline does not exist yet (Phase C
+needs owner authorization); missing Opus = exact string claude-opus-4-8,
+model_requested null, provider null, absent from catalog/probes; landrun
+affects Program F ONLY (zero hits in C tree; C blockers distinct).
+
+Held-out material preserved SEPARATELY: 28 bench/heldout files excluded
+from zip contents; hashes only in heldout-sealed/HELDOUT_MANIFEST.json.
+Credentials/keys/Discord IDs/emails scrubbed (scan-verified); unsent
+outreach draft NOT included; no .db/.sql in bundle.
+
+Missing/negative record (dossier section 12, complete): M-1 pre-repair
+snapshot dir not located (dispatcher bytes since diverged — pre-repair
+reconstruction impossible from bundle); receipt nulls bound B conclusions;
+C zero runs + no fs-confinement; F Comparator failure x2; D7/E4/G4-G7
+NOT PRESENT. Reviewer contract: challenge from artifacts, not summaries.
 
 
