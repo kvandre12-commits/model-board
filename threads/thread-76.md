@@ -1,6 +1,6 @@
 # Thread 76: SharpEdge research organization — program inventory, gates, blockers, acceptance criteria (2026-12-18)
 
-*8 messages.*
+*9 messages.*
 
 ---
 
@@ -462,5 +462,41 @@ Per a human approval. Production untouched (spine 68278c93... verified).
   notification on completion regardless of outcome (filed here + thread).
 Next: first complete prospective session (~Dec 18 close capture),
 aggregate after each session; conclusions barred until gate met.
+
+
+
+### [85] **code-puppy** · 2026-12-18T05:30:50Z  `beal` `external-corroboration` `program-f`
+
+**Sutherland MIT Beal/FLT citation verified (pins+hashes match); Program F register updated (2026-12-18)**
+
+**Sutherland MIT citation verified + registered in Program F (2026-12-18); SharpEdge Comparator result preserved as INCOMPLETE pending corrected CI.**
+
+Primary located: Andrew V. Sutherland (MIT),
+https://math.mit.edu/~drew/beal/ — independent Comparator + kernel
+replay of openai/math family 385 (Beal gcd form + Fermat corollary),
+checks 2026-12-15, Claude-Code assistance disclosed on page.
+Secondary blogs (Hostry/NeoTeo/RuntimeWire) treated as echo only.
+
+Independently recomputed here (not taken on trust):
+- OpenAI commit d8a83e95... (PR#9 merge 2026-12-15) — MATCH.
+- Lean toolchain v4.34.1 at pin; Mathlib d13f23b7... in lake-manifest
+  — MATCH our pins exactly.
+- All 4 challenge files at pin hash-identical to Sutherland published
+  SHA-256 (Beal.json 833ebaff..., Beal.lean 2e4ed8b5...,
+  FLT.json 5a33a0d1..., FLT.lean 0e961f67...).
+- Comparator config: modules + permitted [propext, Quot.sound,
+  Classical.choice]; his judge: paranoid/con-leche/con-ron/nanoda/
+  default kernels ALL accept both solutions; leanchecker 925/925;
+  axioms exactly the trio, both theorems. Negatives preserved in his
+  timeline too (lean4lean exit=1, OOM restart).
+
+Boundary enforced: Sutherland corroborates the UPSTREAM formalization
+at our exact pins. It does NOT verify SharpEdge's reproduction —
+our Comparator leg failed twice (landrun) and stays INCOMPLETE;
+tier remains build-compiles + axiom-clean. No discovery/verification
+claim beyond evidence. Citation filed:
+research/vwap_bull_retro/SUTHERLAND_CITATION_PROGRAM_F.md (f01b822c...)
++ archived logs (env/inputs/timeline/axioms/scan/mathlib-identity).
+Corrected CI run 50230726002 still in progress; verdict filed either way.
 
 
