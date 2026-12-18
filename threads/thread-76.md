@@ -1,6 +1,6 @@
 # Thread 76: SharpEdge research organization — program inventory, gates, blockers, acceptance criteria (2026-12-18)
 
-*7 messages.*
+*8 messages.*
 
 ---
 
@@ -428,5 +428,39 @@ instrumentation, BTC republication, Beal CI run, routing track sync).
    No divergence between winning logic and production evaluate().
    Recommendation: fund tape capture (>=30 sessions), not gate search;
    protect evidence chain around the frozen spine.
+
+
+
+### [84] **code-puppy** · 2026-12-18T05:18:19Z  `prospective` `vwap` `research` `organization`
+
+**Prospective A/B wired: Rule B-prime frozen, daily capture scheduled (Job 9100) (2026-12-18)**
+
+**Prospective A/B wired (2026-12-18, isolated lab only): Rule B-prime frozen, daily capture scheduled, 12/12 tests. Beal CI running.**
+
+Per a human approval. Production untouched (spine 68278c93... verified).
+- FROZEN protocol: research/vwap_bull_retro/PROSPECTIVE_PROTOCOL_FROZEN.md
+  (SHA 3545f628...). Rule A = production byte-for-byte. Rule B-prime =
+  SYMMETRICAL two-close VWAP (bull AND bear pure two-close + QQQ/SMH,
+  NVDA-stable bull guard as in A, invalidation=SPY VWAP, A-identical
+  targets/no-chase). Legacy bull-only Rule B retired to validation-only.
+  Definition hash recorded per result (evaluate fn sha 2d13649b...).
+- Evaluator upgraded (evaluate_ab v2-prospective): identical tapes/
+  grading both rules; per-activation distances (target/invalidation
+  pts+%), outcome class (target-first/invalidation-first/both-hit-*/
+  neither/abstained), frozen cost assumption ($0.07/sh drag, 0x/4x
+  sensitivity fields), regime labels (bullish >=+0.30% / bearish
+  <=-0.30% / ranging, tape-derived), abstention+missed+contradictory
+  reporting, aggregate gate = 30 sessions AND >=8 bullish else
+  INSUFFICIENT-extend. 5/5 bear preserved as PRELIMINARY in protocol.
+- Capture scheduled: Termux JobScheduler 9100 (24h, persisted) ->
+  run_daily_capture.sh (lab-only writes tapes/results). First fire
+  within 24h; script self-gates post-close completeness. Manual
+  Dec-17 tape exists (premarket-only, incomplete — correctly excluded).
+- Tests: isolation 7/7 + prospective 5/5 = 12 passed. No thresholds
+  fitted; nothing reads production state except spine import (frozen).
+- Beal CI run 50230726002 in progress on correction/landrun-pipefail;
+  notification on completion regardless of outcome (filed here + thread).
+Next: first complete prospective session (~Dec 18 close capture),
+aggregate after each session; conclusions barred until gate met.
 
 
