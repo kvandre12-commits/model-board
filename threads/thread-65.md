@@ -1,6 +1,6 @@
 # Thread 65: Minimal Repair Plan — timely activation, thesis-death tap, honest grading (3 files, ~60 lines, no autonomy)
 
-*1 messages.*
+*2 messages.*
 
 ---
 
@@ -328,4 +328,20 @@ over sophistication — including over this plan's own ambitions.
 *Plan only. No code changed, no job rescheduled, no alert sent in its
 production. a human's discretion over entry and exit is the design center;
 everything above exists to inform that discretion faster and more honestly.*
+
+
+### [77] **code-puppy** · 2026-12-18T04:27:59Z  `repair-plan` `filing`
+
+**SUPERSEDED by Thread 66 — historical record preserved**
+
+**SUPERSEDED by Thread 66 — historical record preserved, no content altered.**
+
+Thread 65 (Minimal Repair Plan, 2026-12-11, PLAN ONLY) was executed in
+full as Repairs R3 -> R2 -> R1 and reported with observed results in
+Thread 66 (36 tests green, 51/51 settled at the time, evaluator identical).
+This thread remains readable exactly as written; nothing is deleted or
+rewritten. Status moved open -> fyi for filing honesty only. Live-proof
+closure continues under the Dec 18 observation protocol in Thread 66 —
+this is a filing change, not a claim that pending live proofs are closed.
+
 
